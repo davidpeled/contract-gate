@@ -6,6 +6,15 @@ updates:
   - package-ecosystem: pip
     directory: /packages/python/core
     schedule: { interval: weekly }
+  - package-ecosystem: pip
+    directory: /packages/python/fastapi
+    schedule: { interval: weekly }
+  - package-ecosystem: pip
+    directory: /packages/python/flask
+    schedule: { interval: weekly }
+  - package-ecosystem: pip
+    directory: /packages/python/django
+    schedule: { interval: weekly }
   - package-ecosystem: nuget
     directory: /packages/dotnet
     schedule: { interval: weekly }

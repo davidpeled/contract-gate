@@ -7,6 +7,8 @@
   "types": "dist/index.d.ts",
   "files": ["dist"],
   "repository": { "type": "git", "url": "git+https://github.com/davidpeled/contract-gate.git", "directory": "packages/typescript/express-zod" },
+  "homepage": "https://github.com/davidpeled/contract-gate#readme",
+  "bugs": { "url": "https://github.com/davidpeled/contract-gate/issues" },
   "peerDependencies": {
     "@contract-gate/core": "^0.1.0",
     "@asteasolutions/zod-to-openapi": "^8.0.0 || ^9.0.0",
