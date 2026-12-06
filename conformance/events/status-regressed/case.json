@@ -1,0 +1,12 @@
+{
+  "description": "A deprecated version cannot become active again.",
+  "expect": {
+    "outcome": "fail",
+    "violations": [
+      {
+        "rule": "EVT004",
+        "severity": "error"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+openapi: 3.1.0
+info:
+  title: Catalog API
+  version: 3.2.0
+paths:
+  /products/{sku}:
+    get:
+      parameters:
+        - $ref: '#/components/parameters/Sku'
+      responses:
+        '200':
+          $ref: '#/components/responses/Product'
+components:
+  parameters:
+    Sku:
+      name: sku
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    Product:
+      description: ok
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Product'
+  schemas:
+    Product:
+      allOf:
+        - $ref: '#/components/schemas/Named'
+        - type: object
+          required: [price]
+          properties:
+            price:
+              type: number
+            related:
+              type: array
+              items:
+                $ref: '#/components/schemas/Product'
+            badge:
+              type: [string, 'null']
+    Named:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string

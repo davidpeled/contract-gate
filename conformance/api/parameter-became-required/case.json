@@ -1,0 +1,15 @@
+{
+  "description": "An optional parameter that becomes required breaks callers.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API005",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrderPlaced v2",
+  "type": "object",
+  "required": [
+    "orderId",
+    "total",
+    "currency"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string"
+    },
+    "total": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    }
+  },
+  "examples": [
+    {
+      "orderId": "o-1",
+      "total": 10.5,
+      "currency": "EUR"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "description": "A new optional request property is safe.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API017",
+        "severity": "info"
+      }
+    ]
+  }
+}

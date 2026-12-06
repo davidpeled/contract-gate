@@ -1,0 +1,12 @@
+{
+  "description": "An AsyncAPI 2 consumer (publish = receives) that misses an active version fails.",
+  "expect": {
+    "outcome": "fail",
+    "violations": [
+      {
+        "rule": "CON001",
+        "severity": "error"
+      }
+    ]
+  }
+}

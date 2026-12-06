@@ -1,0 +1,23 @@
+{
+  "description": "Adding a value to an output enum can break exhaustive clients.",
+  "base": "base.graphql",
+  "head": "head.graphql",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API014",
+        "severity": "warning"
+      },
+      {
+        "rule": "API014",
+        "severity": "warning"
+      },
+      {
+        "rule": "API014",
+        "severity": "warning"
+      }
+    ]
+  }
+}

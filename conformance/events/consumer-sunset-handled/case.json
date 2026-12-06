@@ -1,0 +1,12 @@
+{
+  "description": "Missing a sunset version is fine; still handling one is reported as info.",
+  "expect": {
+    "outcome": "pass",
+    "violations": [
+      {
+        "rule": "CON005",
+        "severity": "info"
+      }
+    ]
+  }
+}

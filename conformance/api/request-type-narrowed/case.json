@@ -1,0 +1,15 @@
+{
+  "description": "number to integer in a request narrows accepted input.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "service": "billing",
+  "consumes": {
+    "OrderPlaced": [
+      1
+    ],
+    "OrderCancelled": [
+      1
+    ]
+  }
+}

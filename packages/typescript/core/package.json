@@ -1,0 +1,37 @@
+{
+  "name": "@contract-gate/core",
+  "version": "0.1.0",
+  "description": "Contract Gate for Node/TypeScript: API breaking-change and event schema gates (domain, application and adapters) plus the contract-gate CLI.",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "contract-gate": "dist/cli/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "openapi",
+    "graphql",
+    "protobuf",
+    "breaking-changes",
+    "contract-testing",
+    "event-schema",
+    "ci"
+  ],
+  "dependencies": {
+    "graphql": "^16.11.0",
+    "protobufjs": "^7.5.0",
+    "yaml": "^2.8.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidpeled/contract-gate.git",
+    "directory": "packages/typescript/core"
+  },
+  "homepage": "https://github.com/davidpeled/contract-gate#readme",
+  "bugs": {
+    "url": "https://github.com/davidpeled/contract-gate/issues"
+  }
+}

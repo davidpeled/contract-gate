@@ -1,0 +1,45 @@
+"""version: 1.2.0"""
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Query {
+  order(id: ID!): Order
+  orders(first: Int, status: OrderStatus): [Order!]!
+}
+
+type Mutation {
+  placeOrder(input: PlaceOrderInput!): Order!
+}
+
+type Order {
+  id: ID!
+  total: Float!
+  status: OrderStatus!
+  note: String
+  lines: [OrderLine!]!
+  parent: Order
+}
+
+type OrderLine {
+  sku: String!
+  quantity: String!
+}
+
+enum OrderStatus {
+  PLACED
+  PAID
+  SHIPPED
+}
+
+input PlaceOrderInput {
+  customerId: ID!
+  channel: Channel
+  coupon: String
+}
+
+enum Channel {
+  WEB
+  STORE
+}

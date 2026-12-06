@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "contract-gate-flask"
+version = "0.1.0"
+description = "Contract Gate adapter for Flask: normalizes the OpenAPI document of flask-openapi3, flask-smorest or apispec, and finds Flask routes missing from it."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["contract-gate>=0.1.0", "flask>=2.3"]
+
+[project.urls]
+Homepage = "https://github.com/davidpeled/contract-gate"
+Source = "https://github.com/davidpeled/contract-gate"
+Issues = "https://github.com/davidpeled/contract-gate/issues"
+
+[project.optional-dependencies]
+openapi3 = ["flask-openapi3>=3"]
+smorest = ["flask-smorest>=0.42"]
+dev = ["pytest>=8", "flask-openapi3>=3", "flask-smorest>=0.42"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contract_gate_flask"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../core/src"]

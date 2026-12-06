@@ -1,0 +1,19 @@
+{
+  "description": "An optional argument that becomes non-null breaks callers.",
+  "base": "base.graphql",
+  "head": "head.graphql",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API005",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API016",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

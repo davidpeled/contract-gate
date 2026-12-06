@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Contract Gate application layer: use cases and the ports that schema-source adapters implement.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ContractGate.Domain\ContractGate.Domain.csproj" />
+  </ItemGroup>
+</Project>

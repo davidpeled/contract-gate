@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "contract-gate"
+version = "0.1.0"
+description = "API breaking-change and event schema gates for Python services (domain, application and adapters) plus the contract-gate CLI."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+keywords = ["openapi", "graphql", "breaking-changes", "contract-testing", "event-schema", "ci"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
+
+[project.urls]
+Homepage = "https://github.com/davidpeled/contract-gate"
+Source = "https://github.com/davidpeled/contract-gate"
+Issues = "https://github.com/davidpeled/contract-gate/issues"
+
+[project.optional-dependencies]
+graphql = ["graphql-core>=3.2"]
+dev = ["pytest>=8", "graphql-core>=3.2"]
+
+[project.scripts]
+contract-gate = "contract_gate.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contract_gate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

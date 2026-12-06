@@ -1,0 +1,27 @@
+{
+  "description": "Adding a field with a new number is safe.",
+  "base": "base.proto",
+  "head": "head.proto",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API017",
+        "severity": "info"
+      },
+      {
+        "rule": "API017",
+        "severity": "info"
+      },
+      {
+        "rule": "API017",
+        "severity": "info"
+      },
+      {
+        "rule": "API017",
+        "severity": "info"
+      }
+    ]
+  }
+}

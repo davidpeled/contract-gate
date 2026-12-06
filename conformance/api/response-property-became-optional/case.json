@@ -1,0 +1,23 @@
+{
+  "description": "A response property that is no longer required breaks readers.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API012",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API012",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API012",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

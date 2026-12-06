@@ -1,0 +1,12 @@
+{
+  "description": "Avro .avsc registry: changing a published record is rejected.",
+  "expect": {
+    "outcome": "fail",
+    "violations": [
+      {
+        "rule": "EVT001",
+        "severity": "error"
+      }
+    ]
+  }
+}

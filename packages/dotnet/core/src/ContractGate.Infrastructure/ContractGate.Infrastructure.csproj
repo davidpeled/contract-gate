@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Contract Gate infrastructure: OpenAPI (JSON/YAML), GraphQL SDL and protobuf parsing, git and file sources, event registry and consumer manifest adapters, reports.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ContractGate.Application\ContractGate.Application.csproj" />
+    <PackageReference Include="YamlDotNet" />
+    <PackageReference Include="HotChocolate.Language" />
+  </ItemGroup>
+</Project>

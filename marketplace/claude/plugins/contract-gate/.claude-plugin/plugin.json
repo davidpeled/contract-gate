@@ -1,0 +1,20 @@
+{
+  "name": "contract-gate",
+  "version": "0.1.0",
+  "description": "Set up and operate the Contract Gate API breaking-change gate and event schema gate in .NET, Python and Node/TypeScript repositories.",
+  "author": {
+    "name": "Contract Gate contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "openapi",
+    "swagger",
+    "graphql",
+    "protobuf",
+    "breaking-changes",
+    "event-schema",
+    "ci"
+  ],
+  "homepage": "https://github.com/davidpeled/contract-gate",
+  "repository": "https://github.com/davidpeled/contract-gate"
+}

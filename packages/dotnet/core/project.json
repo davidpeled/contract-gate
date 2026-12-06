@@ -1,0 +1,47 @@
+{
+  "name": "dotnet-core",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "tags": ["lang:dotnet", "layer:core", "publishable"],
+  "implicitDependencies": ["conformance", "dotnet-shared"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "dotnet build src/ContractGate.Cli/ContractGate.Cli.csproj -c Release"
+        ],
+        "cwd": "{projectRoot}"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": { "command": "dotnet format ../ContractGate.sln --verify-no-changes --include core/ --severity warn", "cwd": "{projectRoot}" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "dotnet test tests/ContractGate.Domain.Tests",
+          "dotnet test tests/ContractGate.Infrastructure.Tests"
+        ],
+        "parallel": false,
+        "cwd": "{projectRoot}"
+      }
+    },
+    "pack": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/nuget"],
+      "options": {
+        "commands": [
+          "dotnet pack src/ContractGate.Domain -c Release -o ../../../dist/nuget",
+          "dotnet pack src/ContractGate.Application -c Release -o ../../../dist/nuget",
+          "dotnet pack src/ContractGate.Infrastructure -c Release -o ../../../dist/nuget",
+          "dotnet pack src/ContractGate.Cli -c Release -o ../../../dist/nuget"
+        ],
+        "parallel": false,
+        "cwd": "{projectRoot}"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Changing a field type breaks readers.",
+  "base": "base.graphql",
+  "head": "head.graphql",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

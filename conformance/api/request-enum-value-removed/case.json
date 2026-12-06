@@ -1,0 +1,15 @@
+{
+  "description": "Removing an accepted enum value breaks callers.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API014",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

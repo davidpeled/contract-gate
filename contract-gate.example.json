@@ -1,0 +1,11 @@
+{
+  "api": {
+    "failOn": "breaking",
+    "allowBreakingLabels": ["semver:major", "breaking-change-approved"],
+    "allowOnMajorVersionBump": true,
+    "ignoreRules": []
+  },
+  "events": {
+    "ignoreRules": []
+  }
+}

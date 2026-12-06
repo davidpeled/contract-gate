@@ -1,0 +1,12 @@
+{
+  "description": "A consumer cannot claim an event that is not in the registry.",
+  "expect": {
+    "outcome": "fail",
+    "violations": [
+      {
+        "rule": "CON003",
+        "severity": "error"
+      }
+    ]
+  }
+}

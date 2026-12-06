@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Contract Gate adapter for ASP.NET Core minimal APIs and controllers: builds the normalized contract straight from ApiExplorer and System.Text.Json metadata, with no OpenAPI generator in between.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\..\core\src\ContractGate.Infrastructure\ContractGate.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package orders.v2;
+
+service OrderService {
+  rpc GetOrder (GetOrderRequest) returns (Order);
+  rpc PlaceOrder (PlaceOrderRequest) returns (Order);
+  rpc StreamOrders (StreamOrdersRequest) returns (stream Order);
+}
+
+message GetOrderRequest {
+  string id = 1;
+}
+
+message PlaceOrderRequest {
+  string customer_id = 1;
+  repeated Line lines = 2;
+  map<string, string> metadata = 3;
+  oneof payment {
+    string card_token = 4;
+    string voucher = 5;
+  }
+}
+
+message StreamOrdersRequest {
+  int32 page_size = 1;
+  Status status = 2;
+}
+
+message Order {
+  string id = 1;
+  double total = 6;
+  Status status = 3;
+  repeated Line lines = 4;
+  Customer customer = 5;
+
+  message Customer {
+    string id = 1;
+    string email = 2;
+  }
+}
+
+message Line {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  PLACED = 1;
+  PAID = 2;
+}

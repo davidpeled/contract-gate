@@ -1,0 +1,38 @@
+asyncapi: 3.0.0
+info:
+  title: billing
+  version: 2.3.0
+channels:
+  orders:
+    address: orders
+    messages:
+      OrderPlacedV2:
+        $ref: '#/components/messages/OrderPlacedV2'
+  shipments:
+    address: shipments
+    messages:
+      OrderShipped:
+        $ref: '#/components/messages/OrderShipped'
+operations:
+  onOrderPlaced:
+    action: receive
+    channel:
+      $ref: '#/channels/orders'
+    messages:
+      - $ref: '#/channels/orders/messages/OrderPlacedV2'
+  onShipped:
+    action: receive
+    channel:
+      $ref: '#/channels/shipments'
+  announceInvoice:
+    action: send
+    channel:
+      $ref: '#/channels/shipments'
+components:
+  messages:
+    OrderPlacedV2:
+      payload:
+        type: object
+    OrderShipped:
+      payload:
+        type: object

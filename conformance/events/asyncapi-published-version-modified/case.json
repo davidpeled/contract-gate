@@ -1,0 +1,22 @@
+{
+  "description": "Changing a published payload inside an AsyncAPI registry is rejected.",
+  "expect": {
+    "outcome": "fail",
+    "violations": [
+      {
+        "rule": "EVT001",
+        "severity": "error"
+      },
+      {
+        "rule": "EVT010",
+        "severity": "info"
+      },
+      {
+        "rule": "EVT010",
+        "severity": "info"
+      }
+    ]
+  },
+  "base": "base",
+  "head": "head.asyncapi.yaml"
+}

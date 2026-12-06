@@ -1,0 +1,15 @@
+{
+  "description": "Removing an accepted input enum value breaks callers.",
+  "base": "base.graphql",
+  "head": "head.graphql",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API014",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "description": "Changing a scalar type breaks the wire format.",
+  "base": "base.proto",
+  "head": "head.proto",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

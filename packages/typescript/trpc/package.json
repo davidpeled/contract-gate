@@ -1,0 +1,20 @@
+{
+  "name": "@contract-gate/trpc",
+  "version": "0.1.0",
+  "description": "Contract Gate adapter for tRPC: builds the normalized API contract from a tRPC router's procedures and their zod input and output schemas.",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "repository": { "type": "git", "url": "git+https://github.com/davidpeled/contract-gate.git", "directory": "packages/typescript/trpc" },
+  "peerDependencies": {
+    "@contract-gate/core": "^0.1.0",
+    "@trpc/server": "^11.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@contract-gate/core": "*",
+    "@trpc/server": "^11.6.0",
+    "zod": "^4.1.0"
+  }
+}

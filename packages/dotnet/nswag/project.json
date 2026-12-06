@@ -1,0 +1,26 @@
+{
+  "name": "dotnet-nswag",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "tags": ["lang:dotnet", "layer:adapter", "publishable"],
+  "implicitDependencies": ["dotnet-core", "dotnet-shared"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": { "command": "dotnet build src/ContractGate.Adapters.NSwag -c Release", "cwd": "{projectRoot}" }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": { "command": "dotnet format ../ContractGate.sln --verify-no-changes --include nswag/ --severity warn", "cwd": "{projectRoot}" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "dotnet test tests/ContractGate.Adapters.NSwag.Tests", "cwd": "{projectRoot}" }
+    },
+    "pack": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/nuget"],
+      "options": { "command": "dotnet pack src/ContractGate.Adapters.NSwag -c Release -o ../../../dist/nuget", "cwd": "{projectRoot}" }
+    }
+  }
+}

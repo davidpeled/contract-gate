@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrderPlaced v1",
+  "type": "object",
+  "required": [
+    "orderId",
+    "total"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string"
+    },
+    "total": {
+      "type": "integer"
+    }
+  },
+  "examples": [
+    {
+      "orderId": "o-1",
+      "total": 10.5
+    }
+  ]
+}

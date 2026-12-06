@@ -1,0 +1,28 @@
+{
+  "name": "contract-gate-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Nx monorepo for Contract Gate: API breaking-change and event schema gates for .NET, Python and TypeScript.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/typescript/*"
+  ],
+  "scripts": {
+    "test": "nx run-many -t test",
+    "affected": "nx affected -t lint test build",
+    "graph": "nx graph"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "nx": "^22.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidpeled/contract-gate.git"
+  }
+}

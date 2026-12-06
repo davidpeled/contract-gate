@@ -1,0 +1,137 @@
+# Reusable workflow: API breaking-change gate.
+#
+# Caller example (in a service repository):
+#
+#   on:
+#     pull_request:
+#       types: [opened, synchronize, reopened, labeled, unlabeled]
+#   jobs:
+#     api-gate:
+#       uses: davidpeled/contract-gate/.github/workflows/api-gate.yml@v1
+#       permissions: { contents: read, pull-requests: write }
+#       with:
+#         contract-path: openapi.json
+#         # Optional: regenerate the contract from code on both the PR and the base branch.
+#         generate-command: dotnet build -c Release && dotnet swagger tofile --output openapi.json src/Api/bin/Release/net8.0/Api.dll v1
+#         setup-dotnet: "8.0.x"
+name: api-gate
+
+on:
+  workflow_call:
+    inputs:
+      contract-path:
+        description: Path of the contract file (OpenAPI JSON/YAML, GraphQL SDL or .proto) relative to working-directory.
+        type: string
+        required: true
+      format:
+        type: string
+        default: auto
+      generate-command:
+        description: Command that writes contract-path. When set it runs on the PR and on the base branch; otherwise the committed file is compared.
+        type: string
+        default: ""
+      working-directory:
+        type: string
+        default: "."
+      base-ref:
+        description: Branch to compare against. Defaults to the PR base branch.
+        type: string
+        default: ""
+      policy-path:
+        type: string
+        default: contract-gate.json
+      setup-dotnet:
+        description: .NET SDK version to install for generate-command, for example 8.0.x
+        type: string
+        default: ""
+      setup-python:
+        description: Python version to install for generate-command, for example 3.12
+        type: string
+        default: ""
+      install-command:
+        description: Command run before generate-command, for example "pip install -e ." or "npm ci"
+        type: string
+        default: ""
+      comment:
+        description: Post the report as a sticky PR comment
+        type: boolean
+        default: true
+      cli-source:
+        type: string
+        default: build
+      gate-ref:
+        description: Ref of the contract-gate action to use
+        type: string
+        default: v1
+
+jobs:
+  api-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - if: inputs.setup-dotnet != ''
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ inputs.setup-dotnet }}
+      - if: inputs.setup-python != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.setup-python }}
+
+      - name: Resolve base
+        id: base
+        shell: bash
+        env:
+          BASE_REF: ${{ inputs.base-ref || github.base_ref || github.event.repository.default_branch }}
+        run: |
+          git fetch --no-tags origin "$BASE_REF"
+          echo "ref=origin/$BASE_REF" >> "$GITHUB_OUTPUT"
+
+      - name: Generate contracts (PR and base)
+        id: generate
+        if: inputs.generate-command != ''
+        shell: bash
+        env:
+          WD: ${{ inputs.working-directory }}
+          INSTALL: ${{ inputs.install-command }}
+          GENERATE: ${{ inputs.generate-command }}
+          CONTRACT: ${{ inputs.contract-path }}
+          BASE: ${{ steps.base.outputs.ref }}
+        run: |
+          (cd "$WD" && { [ -z "$INSTALL" ] || eval "$INSTALL"; } && eval "$GENERATE")
+          git worktree add "$RUNNER_TEMP/base" "$BASE"
+          (cd "$RUNNER_TEMP/base/$WD" && { [ -z "$INSTALL" ] || eval "$INSTALL"; } && eval "$GENERATE")
+          echo "base=$RUNNER_TEMP/base/$WD/$CONTRACT" >> "$GITHUB_OUTPUT"
+
+      - name: Contract gate
+        id: gate
+        uses: davidpeled/contract-gate@v1
+        with:
+          command: api
+          base: ${{ steps.generate.outputs.base || format('git:{0}:{1}', steps.base.outputs.ref, inputs.working-directory == '.' && inputs.contract-path || format('{0}/{1}', inputs.working-directory, inputs.contract-path)) }}
+          head: ${{ inputs.working-directory }}/${{ inputs.contract-path }}
+          format: ${{ inputs.format }}
+          labels: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          policy: ${{ inputs.policy-path }}
+          cli-source: ${{ inputs.cli-source }}
+
+      - name: Comment on the pull request
+        if: always() && inputs.comment && github.event_name == 'pull_request' && hashFiles('contract-gate-report.md') != ''
+        uses: actions/github-script@v7
+        env:
+          REPORT: contract-gate-report.md
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync(process.env.REPORT)) return;
+            const marker = '<!-- contract-gate:api -->';
+            const body = `${marker}\n${fs.readFileSync(process.env.REPORT, 'utf8')}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const existing = comments.find((c) => c.body?.startsWith(marker));
+            if (existing) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });

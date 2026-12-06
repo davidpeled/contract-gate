@@ -1,0 +1,27 @@
+{
+  "description": "New optional arguments, fields and root fields are safe.",
+  "base": "base.graphql",
+  "head": "head.graphql",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API020",
+        "severity": "info"
+      },
+      {
+        "rule": "API017",
+        "severity": "info"
+      },
+      {
+        "rule": "API017",
+        "severity": "info"
+      },
+      {
+        "rule": "API017",
+        "severity": "info"
+      }
+    ]
+  }
+}

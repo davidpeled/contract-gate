@@ -1,0 +1,15 @@
+{
+  "description": "A smaller maxLength rejects previously valid input.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API015",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "OrderPlaced",
+  "versions": {
+    "1": {
+      "status": "active"
+    },
+    "2": {
+      "status": "active"
+    }
+  }
+}

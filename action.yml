@@ -1,0 +1,107 @@
+name: Contract Gate
+description: Fail a pull request on breaking API changes (OpenAPI, GraphQL, protobuf) or unsafe event schema changes.
+author: Contract Gate contributors
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  command:
+    description: "api or events"
+    required: true
+  base:
+    description: "api: base contract (path or git:REF:path). events: published registry dir (path or git:REF:dir). Optional for events."
+    required: false
+    default: ""
+  head:
+    description: "api: proposed contract path. events: registry dir in the PR."
+    required: true
+  format:
+    description: "api only: auto, openapi, graphql or proto"
+    required: false
+    default: auto
+  labels:
+    description: "Comma separated PR labels. A label listed in the policy's allowBreakingLabels approves breaking changes."
+    required: false
+    default: ""
+  manifests:
+    description: "events only: newline or space separated consumer manifest files or directories"
+    required: false
+    default: ""
+  policy:
+    description: "Policy file"
+    required: false
+    default: contract-gate.json
+  report-file:
+    description: "Where to write the markdown report"
+    required: false
+    default: contract-gate-report.md
+  cli-source:
+    description: "build (compile the CLI from this action's source, no registry needed) or npm (download @contract-gate/core)"
+    required: false
+    default: build
+  cli-version:
+    description: "npm version of @contract-gate/core when cli-source is npm"
+    required: false
+    default: latest
+
+outputs:
+  outcome:
+    description: "pass or fail"
+    value: ${{ steps.gate.outputs.outcome }}
+  report-file:
+    description: "Path of the markdown report"
+    value: ${{ inputs.report-file }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - name: Prepare contract-gate CLI
+      id: cli
+      shell: bash
+      env:
+        CLI_SOURCE: ${{ inputs.cli-source }}
+        CLI_VERSION: ${{ inputs.cli-version }}
+      run: |
+        if [ "$CLI_SOURCE" = "npm" ]; then
+          echo "cmd=npx --yes -p @contract-gate/core@${CLI_VERSION} contract-gate" >> "$GITHUB_OUTPUT"
+        else
+          cd "$GITHUB_ACTION_PATH/packages/typescript/core"
+          npm install --no-save --no-package-lock --workspaces=false --no-audit --no-fund \
+            graphql@^16.11.0 protobufjs@^7.5.0 yaml@^2.8.0 typescript@~5.9.3 @types/node@^22 >/dev/null
+          ./node_modules/.bin/tsc -p tsconfig.json
+          echo "cmd=node $GITHUB_ACTION_PATH/packages/typescript/core/dist/cli/main.js" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Run gate
+      id: gate
+      shell: bash
+      env:
+        CMD: ${{ steps.cli.outputs.cmd }}
+        GATE_COMMAND: ${{ inputs.command }}
+        GATE_BASE: ${{ inputs.base }}
+        GATE_HEAD: ${{ inputs.head }}
+        GATE_FORMAT: ${{ inputs.format }}
+        GATE_LABELS: ${{ inputs.labels }}
+        GATE_MANIFESTS: ${{ inputs.manifests }}
+        GATE_POLICY: ${{ inputs.policy }}
+        GATE_REPORT: ${{ inputs.report-file }}
+      run: |
+        args=("$GATE_COMMAND" --head "$GATE_HEAD" --policy "$GATE_POLICY" --report markdown --output "$GATE_REPORT")
+        [ -n "$GATE_BASE" ] && args+=(--base "$GATE_BASE")
+        if [ "$GATE_COMMAND" = "api" ]; then
+          args+=(--format "$GATE_FORMAT" --labels "$GATE_LABELS")
+        else
+          for m in $GATE_MANIFESTS; do args+=(--manifest "$m"); done
+        fi
+        set +e
+        $CMD "${args[@]}"
+        code=$?
+        set -e
+        [ -f "$GATE_REPORT" ] && cat "$GATE_REPORT" >> "$GITHUB_STEP_SUMMARY"
+        if [ $code -eq 0 ]; then echo "outcome=pass" >> "$GITHUB_OUTPUT"; else echo "outcome=fail" >> "$GITHUB_OUTPUT"; fi
+        exit $code

@@ -1,0 +1,12 @@
+{
+  "description": "Missing a deprecated version is a warning.",
+  "expect": {
+    "outcome": "pass",
+    "violations": [
+      {
+        "rule": "CON002",
+        "severity": "warning"
+      }
+    ]
+  }
+}

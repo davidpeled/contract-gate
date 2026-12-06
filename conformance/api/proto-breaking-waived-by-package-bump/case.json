@@ -1,0 +1,35 @@
+{
+  "description": "Moving to package orders.v2 is a major version bump.",
+  "base": "base.proto",
+  "head": "head.proto",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API001",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API001",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API001",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API020",
+        "severity": "info"
+      },
+      {
+        "rule": "API020",
+        "severity": "info"
+      },
+      {
+        "rule": "API020",
+        "severity": "info"
+      }
+    ]
+  }
+}

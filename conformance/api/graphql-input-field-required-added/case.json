@@ -1,0 +1,15 @@
+{
+  "description": "A new non-null input field breaks callers.",
+  "base": "base.graphql",
+  "head": "head.graphql",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API013",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Deleting a sunset version is allowed.",
+  "expect": {
+    "outcome": "pass",
+    "violations": [
+      {
+        "rule": "EVT002",
+        "severity": "info"
+      }
+    ]
+  }
+}

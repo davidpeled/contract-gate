@@ -1,0 +1,10 @@
+{
+  "description": "Identical contracts produce no changes.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": []
+  }
+}

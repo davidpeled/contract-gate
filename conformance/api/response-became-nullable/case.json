@@ -1,0 +1,23 @@
+{
+  "description": "A response property that becomes nullable breaks readers.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API016",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API016",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API016",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

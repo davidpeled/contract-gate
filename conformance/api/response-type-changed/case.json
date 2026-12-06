@@ -1,0 +1,23 @@
+{
+  "description": "string to integer in a response breaks readers.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API011",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

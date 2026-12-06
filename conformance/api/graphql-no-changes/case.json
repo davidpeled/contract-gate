@@ -1,0 +1,10 @@
+{
+  "description": "Identical GraphQL schemas produce no changes.",
+  "base": "base.graphql",
+  "head": "head.graphql",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": []
+  }
+}

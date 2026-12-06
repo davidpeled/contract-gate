@@ -1,0 +1,10 @@
+{
+  "description": "Identical proto files produce no changes.",
+  "base": "base.proto",
+  "head": "head.proto",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": []
+  }
+}

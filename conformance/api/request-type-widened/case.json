@@ -1,0 +1,15 @@
+{
+  "description": "integer to number in a request widens accepted input.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API011",
+        "severity": "info"
+      }
+    ]
+  }
+}

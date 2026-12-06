@@ -1,0 +1,12 @@
+{
+  "description": "Adding v2 and a consumer that handles v1 and v2 passes.",
+  "expect": {
+    "outcome": "pass",
+    "violations": [
+      {
+        "rule": "EVT010",
+        "severity": "info"
+      }
+    ]
+  }
+}

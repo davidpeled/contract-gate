@@ -1,0 +1,12 @@
+{
+  "description": "Avro .avsc registry: adding v2 with a consumer that handles both passes.",
+  "expect": {
+    "outcome": "pass",
+    "violations": [
+      {
+        "rule": "EVT010",
+        "severity": "info"
+      }
+    ]
+  }
+}

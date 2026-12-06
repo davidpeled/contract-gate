@@ -1,0 +1,102 @@
+# Reusable workflow: event schema gate.
+#
+#   jobs:
+#     event-gate:
+#       uses: davidpeled/contract-gate/.github/workflows/event-gate.yml@v1
+#       permissions: { contents: read, pull-requests: write }
+#       with:
+#         registry-path: events
+#         manifests: services/*/contract-gate.consumer.json
+name: event-gate
+
+on:
+  workflow_call:
+    inputs:
+      registry-path:
+        description: Registry directory (<dir>/<EventName>/v<N>.schema.json + event.json)
+        type: string
+        required: true
+      manifests:
+        description: Space separated consumer manifest files, directories or shell globs. Empty to skip coverage.
+        type: string
+        default: ""
+      manifest-command:
+        description: Optional command that regenerates the manifests from code before the gate runs
+        type: string
+        default: ""
+      base-ref:
+        type: string
+        default: ""
+      policy-path:
+        type: string
+        default: contract-gate.json
+      comment:
+        type: boolean
+        default: true
+      cli-source:
+        type: string
+        default: build
+
+jobs:
+  event-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve base
+        id: base
+        shell: bash
+        env:
+          BASE_REF: ${{ inputs.base-ref || github.base_ref || github.event.repository.default_branch }}
+        run: |
+          git fetch --no-tags origin "$BASE_REF"
+          echo "ref=origin/$BASE_REF" >> "$GITHUB_OUTPUT"
+
+      - name: Regenerate manifests
+        if: inputs.manifest-command != ''
+        shell: bash
+        env:
+          CMD: ${{ inputs.manifest-command }}
+        run: eval "$CMD"
+
+      - name: Expand manifest globs
+        id: manifests
+        shell: bash
+        env:
+          PATTERNS: ${{ inputs.manifests }}
+        run: |
+          shopt -s nullglob globstar
+          files=()
+          for p in $PATTERNS; do files+=($p); done
+          echo "list=${files[*]}" >> "$GITHUB_OUTPUT"
+
+      - name: Event gate
+        id: gate
+        uses: davidpeled/contract-gate@v1
+        with:
+          command: events
+          base: git:${{ steps.base.outputs.ref }}:${{ inputs.registry-path }}
+          head: ${{ inputs.registry-path }}
+          manifests: ${{ steps.manifests.outputs.list }}
+          policy: ${{ inputs.policy-path }}
+          cli-source: ${{ inputs.cli-source }}
+
+      - name: Comment on the pull request
+        if: always() && inputs.comment && github.event_name == 'pull_request' && hashFiles('contract-gate-report.md') != ''
+        uses: actions/github-script@v7
+        env:
+          REPORT: contract-gate-report.md
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync(process.env.REPORT)) return;
+            const marker = '<!-- contract-gate:events -->';
+            const body = `${marker}\n${fs.readFileSync(process.env.REPORT, 'utf8')}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const existing = comments.find((c) => c.body?.startsWith(marker));
+            if (existing) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });

@@ -1,0 +1,19 @@
+{
+  "description": "OpenAPI 3.1 YAML with component $refs, allOf and a recursive schema: badge removed, slug added.",
+  "base": "base.yaml",
+  "head": "head.yaml",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API010",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API017",
+        "severity": "info"
+      }
+    ]
+  }
+}

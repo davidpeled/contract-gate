@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Contract Gate adapter for ASP.NET Core + NSwag: produces the normalized contract from the in-process NSwag OpenAPI document.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="NSwag.AspNetCore" />
+    <ProjectReference Include="..\..\..\core\src\ContractGate.Infrastructure\ContractGate.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

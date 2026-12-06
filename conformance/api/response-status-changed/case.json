@@ -1,0 +1,19 @@
+{
+  "description": "Changing 200 to 201 removes a status clients rely on.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API002",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API003",
+        "severity": "warning"
+      }
+    ]
+  }
+}

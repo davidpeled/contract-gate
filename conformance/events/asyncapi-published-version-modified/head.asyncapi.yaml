@@ -1,0 +1,57 @@
+asyncapi: 3.0.0
+info:
+  title: Orders events
+  version: 1.0.0
+channels:
+  orders:
+    address: orders
+    messages:
+      OrderPlacedV1:
+        $ref: '#/components/messages/OrderPlacedV1'
+      OrderPlacedV2:
+        $ref: '#/components/messages/OrderPlacedV2'
+  shipments:
+    address: shipments
+    messages:
+      OrderShipped:
+        $ref: '#/components/messages/OrderShipped'
+operations:
+  publishOrders:
+    action: send
+    channel:
+      $ref: '#/channels/orders'
+components:
+  messages:
+    OrderPlacedV1:
+      x-status: deprecated
+      payload:
+        $ref: '#/components/schemas/OrderPlacedV1'
+    OrderPlacedV2:
+      payload:
+        type: object
+        required: [orderId, total, currency]
+        properties:
+          orderId:
+            $ref: '#/components/schemas/OrderId'
+          total:
+            type: number
+          currency:
+            type: string
+    OrderShipped:
+      payload:
+        type: object
+        required: [orderId]
+        properties:
+          orderId:
+            type: string
+  schemas:
+    OrderId:
+      type: string
+    OrderPlacedV1:
+      type: object
+      required: [orderId, total]
+      properties:
+        orderId:
+          $ref: '#/components/schemas/OrderId'
+        total:
+          type: integer

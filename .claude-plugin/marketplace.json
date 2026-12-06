@@ -1,0 +1,17 @@
+{
+  "name": "contract-gate",
+  "owner": {
+    "name": "Contract Gate contributors"
+  },
+  "description": "Skills, an agent and a command that set up the Contract Gate API breaking-change and event schema gates in any repository.",
+  "version": "0.1.0",
+  "plugins": [
+    {
+      "name": "contract-gate",
+      "source": "./marketplace/claude/plugins/contract-gate",
+      "description": "Configure, run and triage Contract Gate in .NET, Python and Node/TypeScript services.",
+      "category": "ci",
+      "tags": ["openapi", "graphql", "protobuf", "breaking-changes", "event-schema", "github-actions"]
+    }
+  ]
+}

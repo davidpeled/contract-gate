@@ -1,0 +1,23 @@
+{
+  "description": "Renumbering a field is wire incompatible.",
+  "base": "base.proto",
+  "head": "head.proto",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API030",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API030",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API030",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Contract Gate domain: normalized contract model, change classification, gate policy and event registry rules. No I/O.</Description>
+  </PropertyGroup>
+</Project>

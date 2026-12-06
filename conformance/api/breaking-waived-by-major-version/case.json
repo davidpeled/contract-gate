@@ -1,0 +1,15 @@
+{
+  "description": "Bumping info.version to a new major waives breaking changes.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API001",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "description": "A version listed in event.json must have a schema file.",
+  "expect": {
+    "outcome": "fail",
+    "violations": [
+      {
+        "rule": "EVT005",
+        "severity": "error"
+      }
+    ]
+  }
+}

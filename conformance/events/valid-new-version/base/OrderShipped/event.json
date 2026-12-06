@@ -1,0 +1,8 @@
+{
+  "name": "OrderShipped",
+  "versions": {
+    "1": {
+      "status": "active"
+    }
+  }
+}

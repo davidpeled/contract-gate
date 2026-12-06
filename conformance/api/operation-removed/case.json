@@ -1,0 +1,15 @@
+{
+  "description": "Removing an operation breaks clients.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API001",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

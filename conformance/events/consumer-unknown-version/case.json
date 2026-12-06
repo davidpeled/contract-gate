@@ -1,0 +1,12 @@
+{
+  "description": "A consumer cannot claim a version that is not in the registry.",
+  "expect": {
+    "outcome": "fail",
+    "violations": [
+      {
+        "rule": "CON004",
+        "severity": "error"
+      }
+    ]
+  }
+}

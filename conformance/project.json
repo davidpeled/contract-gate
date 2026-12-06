@@ -1,0 +1,12 @@
+{
+  "name": "conformance",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "tags": ["type:spec"],
+  "targets": {
+    "validate": {
+      "executor": "nx:run-commands",
+      "options": { "command": "node tools/validate-conformance.mjs", "cwd": "{workspaceRoot}" }
+    }
+  }
+}

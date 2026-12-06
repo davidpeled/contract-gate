@@ -1,0 +1,35 @@
+{
+  "description": "A non-null output field that becomes nullable breaks readers.",
+  "base": "base.graphql",
+  "head": "head.graphql",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API012",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API016",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API012",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API016",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API012",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API016",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

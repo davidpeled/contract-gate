@@ -1,0 +1,23 @@
+{
+  "description": "A new enum value in a response may surprise exhaustive clients.",
+  "base": "base.proto",
+  "head": "head.proto",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API014",
+        "severity": "warning"
+      },
+      {
+        "rule": "API014",
+        "severity": "warning"
+      },
+      {
+        "rule": "API014",
+        "severity": "warning"
+      }
+    ]
+  }
+}

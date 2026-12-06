@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.nx/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+bin/
+obj/
+TestResults/
+*.user
+.DS_Store
+.idea/
+.vs/

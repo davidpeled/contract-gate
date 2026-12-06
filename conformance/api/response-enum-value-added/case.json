@@ -1,0 +1,23 @@
+{
+  "description": "Adding a response enum value can break exhaustive clients.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API014",
+        "severity": "warning"
+      },
+      {
+        "rule": "API014",
+        "severity": "warning"
+      },
+      {
+        "rule": "API014",
+        "severity": "warning"
+      }
+    ]
+  }
+}

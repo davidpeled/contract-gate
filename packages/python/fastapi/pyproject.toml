@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "contract-gate-fastapi"
+version = "0.1.0"
+description = "Contract Gate adapter for FastAPI: normalizes a FastAPI app's OpenAPI document and exports it for CI."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["contract-gate>=0.1.0", "fastapi>=0.100"]
+
+[project.urls]
+Homepage = "https://github.com/davidpeled/contract-gate"
+Source = "https://github.com/davidpeled/contract-gate"
+Issues = "https://github.com/davidpeled/contract-gate/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+contract-gate-fastapi = "contract_gate_fastapi.export:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contract_gate_fastapi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../core/src"]

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Description>contract-gate .NET tool: API breaking-change and event schema gates.</Description>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>contract-gate</ToolCommandName>
+    <PackageId>ContractGate.Tool</PackageId>
+    <AssemblyName>contract-gate</AssemblyName>
+    <RootNamespace>ContractGate.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ContractGate.Infrastructure\ContractGate.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="ContractGate.Infrastructure.Tests" />
+  </ItemGroup>
+</Project>

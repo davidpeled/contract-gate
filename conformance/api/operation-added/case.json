@@ -1,0 +1,15 @@
+{
+  "description": "Adding an operation is safe.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API020",
+        "severity": "info"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "contract-gate-django"
+version = "0.1.0"
+description = "Contract Gate adapter for Django: normalizes the OpenAPI document of Django Ninja or Django REST framework (drf-spectacular)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["contract-gate>=0.1.0", "django>=4.2"]
+
+[project.urls]
+Homepage = "https://github.com/davidpeled/contract-gate"
+Source = "https://github.com/davidpeled/contract-gate"
+Issues = "https://github.com/davidpeled/contract-gate/issues"
+
+[project.optional-dependencies]
+ninja = ["django-ninja>=1.0"]
+drf = ["djangorestframework>=3.14", "drf-spectacular>=0.27"]
+dev = ["pytest>=8", "django-ninja>=1.0", "djangorestframework>=3.14", "drf-spectacular>=0.27"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contract_gate_django"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../core/src"]

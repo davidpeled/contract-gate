@@ -1,0 +1,15 @@
+{
+  "description": "A major bump in the schema description version waives breaking changes.",
+  "base": "base.graphql",
+  "head": "head.graphql",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API001",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

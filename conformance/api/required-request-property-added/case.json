@@ -1,0 +1,15 @@
+{
+  "description": "A new required request property breaks callers.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API013",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "description": "Removing an optional request property is only a warning.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API010",
+        "severity": "warning"
+      }
+    ]
+  }
+}

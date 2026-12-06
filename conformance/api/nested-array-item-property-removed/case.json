@@ -1,0 +1,23 @@
+{
+  "description": "Removing a property of array items is found through $ref and items.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API010",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API010",
+        "severity": "breaking"
+      },
+      {
+        "rule": "API010",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

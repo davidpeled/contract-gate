@@ -1,0 +1,17 @@
+{
+  "description": "A semver:major label waives breaking changes.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [
+    "semver:major"
+  ],
+  "expect": {
+    "outcome": "pass",
+    "changes": [
+      {
+        "rule": "API001",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

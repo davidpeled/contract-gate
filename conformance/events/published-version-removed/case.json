@@ -1,0 +1,12 @@
+{
+  "description": "Deleting an active published version is rejected.",
+  "expect": {
+    "outcome": "fail",
+    "violations": [
+      {
+        "rule": "EVT002",
+        "severity": "error"
+      }
+    ]
+  }
+}

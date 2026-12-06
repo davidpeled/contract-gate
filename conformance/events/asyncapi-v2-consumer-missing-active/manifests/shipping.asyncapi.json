@@ -1,0 +1,42 @@
+{
+  "asyncapi": "2.6.0",
+  "info": {
+    "title": "shipping",
+    "version": "1.0.0",
+    "x-service": "shipping-service"
+  },
+  "channels": {
+    "orders": {
+      "publish": {
+        "message": {
+          "oneOf": [
+            {
+              "$ref": "#/components/messages/OrderPlacedV1"
+            }
+          ]
+        }
+      }
+    },
+    "invoices": {
+      "subscribe": {
+        "message": {
+          "$ref": "#/components/messages/InvoiceIssued"
+        }
+      }
+    }
+  },
+  "components": {
+    "messages": {
+      "OrderPlacedV1": {
+        "payload": {
+          "type": "object"
+        }
+      },
+      "InvoiceIssued": {
+        "payload": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "New versions must be contiguous.",
+  "expect": {
+    "outcome": "fail",
+    "violations": [
+      {
+        "rule": "EVT003",
+        "severity": "error"
+      },
+      {
+        "rule": "EVT010",
+        "severity": "info"
+      }
+    ]
+  }
+}

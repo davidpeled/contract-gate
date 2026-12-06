@@ -1,0 +1,75 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  affected:
+    name: nx affected (lint, test, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - run: npm ci
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e "packages/python/core[dev]" -e "packages/python/fastapi[dev]" -e "packages/python/flask[dev]" -e "packages/python/django[dev]"
+
+      # Sets NX_BASE / NX_HEAD to the last successful main commit and the PR head.
+      - uses: nrwl/nx-set-shas@v4
+
+      - name: Affected projects
+        run: npx nx show projects --affected
+
+      - name: Lint, test and build what changed
+        run: npx nx affected -t validate lint test build --parallel=3 --outputStyle=static
+
+  action-smoke:
+    name: action smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Breaking change fails
+        id: breaking
+        continue-on-error: true
+        uses: ./
+        with:
+          command: api
+          base: conformance/api/operation-removed/base.json
+          head: conformance/api/operation-removed/head.json
+      - name: Label waives the breaking change
+        uses: ./
+        with:
+          command: api
+          base: conformance/api/operation-removed/base.json
+          head: conformance/api/operation-removed/head.json
+          labels: semver:major
+      - name: Event gate
+        uses: ./
+        with:
+          command: events
+          base: conformance/events/valid-new-version/base
+          head: conformance/events/valid-new-version/head
+          manifests: conformance/events/valid-new-version/manifests
+      - name: Assert the first gate failed
+        if: steps.breaking.outcome != 'failure'
+        run: exit 1

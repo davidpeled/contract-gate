@@ -1,0 +1,25 @@
+{
+  "description": "An AsyncAPI 3 document as the registry and an AsyncAPI 3 consumer: missing a deprecated version only warns.",
+  "expect": {
+    "outcome": "pass",
+    "violations": [
+      {
+        "rule": "EVT010",
+        "severity": "info"
+      },
+      {
+        "rule": "EVT010",
+        "severity": "info"
+      },
+      {
+        "rule": "CON002",
+        "severity": "warning"
+      }
+    ]
+  },
+  "base": "base",
+  "head": "head.asyncapi.yaml",
+  "manifests": [
+    "manifests/billing.asyncapi.yaml"
+  ]
+}

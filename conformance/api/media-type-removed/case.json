@@ -1,0 +1,15 @@
+{
+  "description": "Dropping a response media type breaks clients that negotiate it.",
+  "base": "base.json",
+  "head": "head.json",
+  "labels": [],
+  "expect": {
+    "outcome": "fail",
+    "changes": [
+      {
+        "rule": "API021",
+        "severity": "breaking"
+      }
+    ]
+  }
+}

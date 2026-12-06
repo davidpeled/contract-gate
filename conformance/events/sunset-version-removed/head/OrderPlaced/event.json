@@ -1,0 +1,8 @@
+{
+  "name": "OrderPlaced",
+  "versions": {
+    "2": {
+      "status": "active"
+    }
+  }
+}
