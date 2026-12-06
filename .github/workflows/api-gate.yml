@@ -73,7 +73,7 @@ jobs:
           fetch-depth: 0
 
       - if: inputs.setup-dotnet != ''
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: ${{ inputs.setup-dotnet }}
       - if: inputs.setup-python != ''
