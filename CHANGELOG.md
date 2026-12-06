@@ -1,5 +1,9 @@
 # Changelog
 
+This changelog covers the GitHub Action, the reusable workflows and the container image (`v<version>` tags).
+The libraries have their own: `packages/typescript/*/CHANGELOG.md` (npm), `packages/python/CHANGELOG.md` (PyPI)
+and `packages/dotnet/CHANGELOG.md` (NuGet). See [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
+
 ## 0.1.0 (unreleased)
 
 - API breaking-change gate with a shared rule catalog (API001 to API030) for OpenAPI 3.0/3.1,

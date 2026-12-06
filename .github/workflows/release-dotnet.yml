@@ -1,0 +1,112 @@
+name: Release (.NET)
+
+# Publishes the ContractGate.* packages to nuget.org when a `dotnet-v<version>` tag is pushed, or when
+# tag-dotnet.yml dispatches it on that tag after a merge to main that bumps the version. All seven packages share
+# one version: the tag must match <Version> in packages/dotnet/Directory.Build.props, and
+# packages/dotnet/CHANGELOG.md must have a heading for it.
+# Trusted publishing (OIDC): NuGet/login swaps the workflow's token for a short-lived API key; no API key is
+# stored. The `nuget` environment holds a NUGET_USER secret (the nuget.org profile name). See CONTRIBUTING.md.
+
+on:
+  push:
+    tags: ["dotnet-v*"]
+  # tag-dotnet.yml starts it this way (a tag pushed with GITHUB_TOKEN does not trigger `push`). Run on any
+  # other ref, it stops at the tag check below.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-dotnet
+  cancel-in-progress: false
+
+env:
+  # Every package the release must contain, by package ID.
+  PACKAGES: >-
+    ContractGate.Domain ContractGate.Application ContractGate.Infrastructure ContractGate.Tool
+    ContractGate.Adapters.Swashbuckle ContractGate.Adapters.NSwag ContractGate.Adapters.AspNetCore
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "8.0.x"
+      - name: Tag matches the package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(dotnet msbuild packages/dotnet/core/src/ContractGate.Domain -getProperty:Version)
+          if [ "dotnet-v${version}" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match <Version> ${version} in packages/dotnet/Directory.Build.props."
+            exit 1
+          fi
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+      - name: CHANGELOG.md has an entry for the version
+        run: |
+          if ! grep -qx "## ${VERSION}" packages/dotnet/CHANGELOG.md; then
+            echo "::error::packages/dotnet/CHANGELOG.md has no \"## ${VERSION}\" heading."
+            exit 1
+          fi
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The same Nx targets as CI (the conformance fixtures, then format, tests and build), then pack into
+      # dist/nuget.
+      - run: npx nx run-many -t validate lint test build pack --projects=conformance,tag:lang:dotnet --parallel=1 --outputStyle=static
+        env:
+          ContinuousIntegrationBuild: "true"
+      - name: Check the packages
+        run: |
+          status=0
+          for id in $PACKAGES; do
+            if [ ! -f "dist/nuget/${id}.${VERSION}.nupkg" ]; then
+              echo "::error::dist/nuget/${id}.${VERSION}.nupkg was not packed."
+              status=1
+            fi
+          done
+          ls -l dist/nuget
+          exit $status
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dotnet-dist
+          path: dist/nuget/*.nupkg
+          if-no-files-found: error
+
+  publish:
+    name: Publish to nuget.org
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: nuget
+      url: https://www.nuget.org/packages/ContractGate.Tool
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dotnet-dist
+          path: dist/
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "8.0.x"
+      - name: NuGet login (trusted publishing)
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      # --skip-duplicate keeps a re-run safe after a partial push: packages already on nuget.org are skipped.
+      - name: Push to nuget.org
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "dist/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

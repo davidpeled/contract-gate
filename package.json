@@ -10,9 +10,14 @@
   "scripts": {
     "test": "nx run-many -t test",
     "affected": "nx affected -t lint test build",
-    "graph": "nx graph"
+    "graph": "nx graph",
+    "check:changelogs": "node tools/check-changelogs.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "nx run-many -t build --projects=tag:lang:typescript && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.1.0",
     "@types/node": "^22.20.0",
     "nx": "^22.0.0",
     "typescript": "~5.9.3",

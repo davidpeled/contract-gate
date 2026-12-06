@@ -11,12 +11,18 @@ license = "MIT"
 requires-python = ">=3.10"
 dependencies = ["PyYAML>=6.0"]
 keywords = ["openapi", "graphql", "breaking-changes", "contract-testing", "event-schema", "ci"]
-classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
 
 [project.urls]
 Homepage = "https://github.com/davidpeled/contract-gate"
 Source = "https://github.com/davidpeled/contract-gate"
 Issues = "https://github.com/davidpeled/contract-gate/issues"
+Changelog = "https://github.com/davidpeled/contract-gate/blob/main/packages/python/CHANGELOG.md"
 
 [project.optional-dependencies]
 graphql = ["graphql-core>=3.2"]
