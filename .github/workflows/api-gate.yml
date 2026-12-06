@@ -77,7 +77,7 @@ jobs:
         with:
           dotnet-version: ${{ inputs.setup-dotnet }}
       - if: inputs.setup-python != ''
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ inputs.setup-python }}
 
