@@ -11,10 +11,16 @@
     <PackageTags>openapi;swagger;breaking-changes;contract-testing;event-schema;ci</PackageTags>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/davidpeled/contract-gate</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/davidpeled/contract-gate</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/davidpeled/contract-gate/tree/main/packages/dotnet#readme</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>https://github.com/davidpeled/contract-gate/blob/main/packages/dotnet/CHANGELOG.md</PackageReleaseNotes>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
+  <!-- Every package shows packages/dotnet/README.md on nuget.org. -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
   <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>

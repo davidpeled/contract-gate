@@ -15,6 +15,7 @@ dependencies = ["contract-gate>=0.1.0", "flask>=2.3"]
 Homepage = "https://github.com/davidpeled/contract-gate"
 Source = "https://github.com/davidpeled/contract-gate"
 Issues = "https://github.com/davidpeled/contract-gate/issues"
+Changelog = "https://github.com/davidpeled/contract-gate/blob/main/packages/python/CHANGELOG.md"
 
 [project.optional-dependencies]
 openapi3 = ["flask-openapi3>=3"]

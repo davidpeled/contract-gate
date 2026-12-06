@@ -15,8 +15,5 @@
     "test": { "dependsOn": ["^build"], "inputs": ["default", "^production"], "cache": true },
     "lint": { "inputs": ["default", "^production"], "cache": true },
     "validate": { "inputs": ["default"], "cache": true }
-  },
-  "release": {
-    "projects": ["tag:publishable"]
   }
 }

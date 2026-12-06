@@ -15,6 +15,7 @@ dependencies = ["contract-gate>=0.1.0", "django>=4.2"]
 Homepage = "https://github.com/davidpeled/contract-gate"
 Source = "https://github.com/davidpeled/contract-gate"
 Issues = "https://github.com/davidpeled/contract-gate/issues"
+Changelog = "https://github.com/davidpeled/contract-gate/blob/main/packages/python/CHANGELOG.md"
 
 [project.optional-dependencies]
 ninja = ["django-ninja>=1.0"]

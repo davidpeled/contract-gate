@@ -1,0 +1,39 @@
+name: Release (container image)
+
+# Builds and pushes ghcr.io/davidpeled/contract-gate when a `v<version>` tag is pushed. These tags version the
+# GitHub Action, the reusable workflows and the container image. The libraries have their own releases:
+# release.yml (npm), release-python.yml (PyPI) and release-dotnet.yml (NuGet). See CONTRIBUTING.md.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-container
+  cancel-in-progress: false
+
+jobs:
+  container:
+    name: Build and push the image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write # push to ghcr.io
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/${{ github.repository }}:${{ github.ref_name }},ghcr.io/${{ github.repository }}:latest

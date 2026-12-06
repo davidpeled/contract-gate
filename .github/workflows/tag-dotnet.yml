@@ -1,0 +1,81 @@
+name: Tag .NET release
+
+# Tags `dotnet-v<version>` on main when a merge bumps <Version> in packages/dotnet/Directory.Build.props, then
+# starts release-dotnet.yml for that tag. A merge that leaves the version alone (the tag already exists) does
+# nothing. Tags created with GITHUB_TOKEN do not trigger `push: tags` workflows, so this job dispatches the
+# release explicitly (workflow_dispatch is the exception to that rule). The release still runs as
+# release-dotnet.yml on the tag ref, so the nuget.org trusted publishing policy and the `nuget` environment's
+# `dotnet-v*` tag rule apply unchanged.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/dotnet/Directory.Build.props"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tag-dotnet
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Tag and release if the version changed
+    if: github.repository == 'davidpeled/contract-gate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the tag
+      actions: write # dispatch release-dotnet.yml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "8.0.x"
+      - name: Read the package version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          version=$(dotnet msbuild packages/dotnet/core/src/ContractGate.Domain -getProperty:Version)
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::<Version> '${version}' in packages/dotnet/Directory.Build.props is not a semantic version."
+            exit 1
+          fi
+          tag="dotnet-v${version}"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          if gh api "repos/${REPO}/git/ref/tags/${tag}" --silent 2>/dev/null; then
+            echo "Tag ${tag} already exists; nothing to release."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! grep -qx "## ${version}" packages/dotnet/CHANGELOG.md; then
+            echo "::error::Version ${version} has no tag yet, but packages/dotnet/CHANGELOG.md has no \"## ${version}\" heading. Add it, or the release would fail."
+            exit 1
+          fi
+          echo "release=true" >> "$GITHUB_OUTPUT"
+      - name: Create the tag
+        if: steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh api "repos/${REPO}/git/refs" -f "ref=refs/tags/${TAG}" -f "sha=${GITHUB_SHA}" --silent
+          echo "Tagged ${GITHUB_SHA} as ${TAG}."
+      - name: Start the release
+        if: steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh workflow run release-dotnet.yml --repo "$REPO" --ref "$TAG"
+          echo "### Released ${TAG}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Started release-dotnet.yml on ${TAG}. Approve the \`nuget\` environment to publish." >> "$GITHUB_STEP_SUMMARY"
