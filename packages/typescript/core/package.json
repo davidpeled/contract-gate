@@ -21,7 +21,7 @@
     "ci"
   ],
   "dependencies": {
-    "graphql": "^16.11.0",
+    "graphql": "^17.1.0",
     "protobufjs": "^7.5.0",
     "yaml": "^2.8.0"
   },
