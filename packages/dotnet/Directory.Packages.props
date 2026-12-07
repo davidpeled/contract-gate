@@ -5,7 +5,7 @@
   <ItemGroup>
     <PackageVersion Include="YamlDotNet" Version="18.1.1" />
     <PackageVersion Include="HotChocolate.Language" Version="16.8.0" />
-    <PackageVersion Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="11.0.1" />
     <PackageVersion Include="NSwag.AspNetCore" Version="14.8.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="xunit" Version="2.9.3" />
