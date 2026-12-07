@@ -22,7 +22,7 @@
   ],
   "dependencies": {
     "graphql": "^17.1.0",
-    "protobufjs": "^7.5.0",
+    "protobufjs": "^8.8.1",
     "yaml": "^2.8.0"
   },
   "repository": {
