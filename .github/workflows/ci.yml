@@ -39,7 +39,7 @@ jobs:
           python -m pip install -e "packages/python/core[dev]" -e "packages/python/fastapi[dev]" -e "packages/python/flask[dev]" -e "packages/python/django[dev]"
 
       # Sets NX_BASE / NX_HEAD to the last successful main commit and the PR head.
-      - uses: nrwl/nx-set-shas@v4
+      - uses: nrwl/nx-set-shas@v5
 
       - name: Affected projects
         run: npx nx show projects --affected
