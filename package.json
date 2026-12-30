@@ -29,5 +29,10 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/davidpeled/contract-gate.git"
+  },
+  "overrides": {
+    "nx": {
+      "minimatch": "^11.0.31"
+    }
   }
 }
